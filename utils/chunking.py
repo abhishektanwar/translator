@@ -16,12 +16,27 @@ def build_base_chunks(segments):
     return chunks
 
 
-def batch_chunks(chunks, batch_size=4):
+def batch_chunks_by_time(chunks, max_duration=20):
     """
-    Groups chunks into batches for context-aware translation.
+    Groups chunks into ~20 second windows
+    """
+    batch = []
+    start_time = None
 
-    Example:
-    [1,2,3,4,5,6] → [[1,2,3,4], [5,6]]
-    """
-    for i in range(0, len(chunks), batch_size):
-        yield chunks[i:i + batch_size]
+    for chunk in chunks:
+        if not batch:
+            batch.append(chunk)
+            start_time = chunk["start"]
+            continue
+
+        duration = chunk["end"] - start_time
+
+        if duration <= max_duration:
+            batch.append(chunk)
+        else:
+            yield batch
+            batch = [chunk]
+            start_time = chunk["start"]
+
+    if batch:
+        yield batch

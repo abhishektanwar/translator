@@ -1,6 +1,28 @@
 import srt
 from datetime import timedelta
 
+
+def split_text(text, max_chars=40):
+    if len(text) <= max_chars:
+        return text
+
+    words = text.split()
+    lines = []
+    current = ""
+
+    for word in words:
+        if len(current) + len(word) + 1 <= max_chars:
+            current += " " + word if current else word
+        else:
+            lines.append(current)
+            current = word
+
+    if current:
+        lines.append(current)
+
+    return "\n".join(lines[:2])  # max 2 lines
+
+
 def generate_srt(chunks, translations):
     subtitles = []
 
@@ -9,7 +31,7 @@ def generate_srt(chunks, translations):
             index=i+1,
             start=timedelta(seconds=chunk["start"]),
             end=timedelta(seconds=chunk["end"]),
-            content=text.strip()
+            content=split_text(text.strip())
         ))
 
     return srt.compose(subtitles)
