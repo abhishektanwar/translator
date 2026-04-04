@@ -20,18 +20,24 @@ def split_text(text, max_chars=40):
     if current:
         lines.append(current)
 
-    return "\n".join(lines[:2])  # max 2 lines
+    return "\n".join(lines[:2])
 
 
 def generate_srt(chunks, translations):
     subtitles = []
 
     for i, (chunk, text) in enumerate(zip(chunks, translations)):
+        hindi = chunk["text"].strip()
+        english = split_text(text.strip())
+
+        # 🔥 Combine Hindi + English
+        content = f"{hindi}\n{english}"
+
         subtitles.append(srt.Subtitle(
             index=i+1,
-            start=timedelta(seconds=chunk["start"]),
-            end=timedelta(seconds=chunk["end"]),
-            content=split_text(text.strip())
+            start=timedelta(seconds=float(chunk["start"])),
+            end=timedelta(seconds=float(chunk["end"])),
+            content=content
         ))
 
     return srt.compose(subtitles)

@@ -1,11 +1,5 @@
 import re
 
-IDIOM_MAP = {
-    # You can expand this over time
-    "i not know": "I don’t know",
-    "what doing you": "What are you doing?"
-}
-
 
 def clean_text(text):
     text = text.strip()
@@ -14,17 +8,15 @@ def clean_text(text):
 
 
 def fix_translation(text):
-    # 🔥 Handle list safely
-    if isinstance(text, list):
-        text = " ".join(map(str, text))
+    text = str(text)
 
-    if not isinstance(text, str):
-        text = str(text)
+    # remove explanations
+    text = re.sub(r"\(.*?\)", "", text)
 
-    lower = text.lower()
+    # keep first line only
+    text = text.split("\n")[0]
 
-    for k, v in IDIOM_MAP.items():
-        if k in lower:
-            return v
+    # remove multiple sentences
+    text = text.split(". ")[0]
 
-    return text
+    return text.strip()
