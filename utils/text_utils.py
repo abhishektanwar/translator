@@ -20,3 +20,15 @@ def fix_translation(text):
     text = text.split(". ")[0]
 
     return text.strip()
+
+def normalize_hindi(text):
+
+    text = text.strip()
+
+    # remove weird unicode / garbage
+    text = re.sub(r"[^\u0900-\u097F\s]", "", text)
+
+    # collapse repeated words
+    text = re.sub(r"(लव\s*){3,}", "लव", text)
+
+    return text

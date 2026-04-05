@@ -1,0 +1,70 @@
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+# Catch other common virtualenv names (e.g. venv311)
+venv*/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Mypy
+.mypy_cache/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# macOS
+.DS_Store
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
+
+# Environment files
+.env
+.env.*
+
+# Optional: media or large generated files
+# Ignore generated audio/video and subtitle outputs
+*.wav
+*.mp4
+*.srt
+output.srt
+
+# Project-specific: compiled python caches under utils (already covered by __pycache__)
+# /utils/__pycache__
